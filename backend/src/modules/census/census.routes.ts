@@ -24,6 +24,7 @@ import {
   updatePayment,
 } from './census.service.js';
 import {
+  aidStatusSchema,
   createCensusSchema,
   listCensusQuerySchema,
   updateCensusSchema,
@@ -118,10 +119,11 @@ censusRoutes.patch(
     if (!aidStatus) {
       throw new AppError(400, 'STATUS_REQUIRED', 'Debe indicar el nuevo estatus');
     }
+    const parsedStatus = aidStatusSchema.parse(aidStatus);
     const updated = await updateCensus(
       req.params.id!,
       {
-        aidStatus: aidStatus as 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE',
+        aidStatus: parsedStatus,
         aidObservation,
       },
       req.user!.sub,

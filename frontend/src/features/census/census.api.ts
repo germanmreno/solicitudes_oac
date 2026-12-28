@@ -26,7 +26,7 @@ export interface CensusListItem {
   aidDescription: string;
   managementMode: string | null;
   cooperatingEntity: string | null;
-  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE';
+  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE';
   idDocumentType: { id: string; name: string; code: string } | null;
   invoiceType: { id: string; name: string; code: string } | null;
   createdBy: { id: string; username: string; fullName: string };
@@ -145,7 +145,7 @@ export async function addReceiptDocuments(censusId: string, files: File[], docum
 
 export async function changeCensusStatus(
   censusId: string,
-  payload: { aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE'; aidObservation?: string },
+  payload: { aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE'; aidObservation?: string },
 ) {
   const { data } = await api.patch<{ data: CensusDetail }>(`/census/${censusId}/status`, payload);
   return data.data;

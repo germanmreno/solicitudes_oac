@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  aidStatusSchema,
   censusFormSchema,
   cedulaSchema,
   dateInputToIso,
@@ -7,6 +8,16 @@ import {
   normalizeDecimalInput,
   toDateInputValue,
 } from './census';
+
+describe('estatus de ayuda', () => {
+  it('acepta el estatus CERRADO', () => {
+    expect(aidStatusSchema.parse('CERRADO')).toBe('CERRADO');
+  });
+
+  it('rechaza un estatus desconocido', () => {
+    expect(aidStatusSchema.safeParse('FINALIZADO').success).toBe(false);
+  });
+});
 
 describe('identificador SITUR', () => {
   it('acepta el formato SITUR', () => {

@@ -8,6 +8,7 @@ export const aidStatusSchema = z.enum([
   'ATENDIDO',
   'EN_PROCESO',
   'EN_EVALUACION',
+  'CERRADO',
   'NO_PROCEDE',
 ]);
 

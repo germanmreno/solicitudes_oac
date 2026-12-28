@@ -39,6 +39,7 @@ const STATUS_OPTIONS = [
   { value: 'EN_EVALUACION', label: 'En evaluación' },
   { value: 'EN_PROCESO', label: 'En proceso' },
   { value: 'ATENDIDO', label: 'Atendido' },
+  { value: 'CERRADO', label: 'Cerrado' },
   { value: 'NO_PROCEDE', label: 'No procede' },
 ];
 
@@ -92,7 +93,7 @@ export function CensusDetailPage() {
   const statusMutation = useMutation({
     mutationFn: () =>
       changeCensusStatus(id!, {
-        aidStatus: newStatus as 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE',
+        aidStatus: newStatus as 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE',
         aidObservation: observation || undefined,
       }),
     onSuccess: () => {

@@ -24,7 +24,7 @@ export interface CatalogCase {
   applicantName: string;
   applicantIdNumber: string;
   registrationDate: string;
-  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE';
+  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE';
   aidType: { name: string } | null;
   aidArea: { name: string } | null;
 }

@@ -2,6 +2,7 @@ export const AID_STATUS_LABELS: Record<string, string> = {
   ATENDIDO: 'Atendido',
   EN_PROCESO: 'En proceso',
   EN_EVALUACION: 'En evaluación',
+  CERRADO: 'Cerrado',
   NO_PROCEDE: 'No procede',
 };
 
@@ -9,6 +10,7 @@ export const AID_STATUS_COLORS: Record<string, string> = {
   ATENDIDO: 'bg-green-100 text-green-800 border-green-200',
   EN_PROCESO: 'bg-amber-100 text-amber-800 border-amber-200',
   EN_EVALUACION: 'bg-blue-100 text-blue-800 border-blue-200',
+  CERRADO: 'bg-teal-100 text-teal-800 border-teal-200',
   NO_PROCEDE: 'bg-red-100 text-red-800 border-red-200',
 };
 

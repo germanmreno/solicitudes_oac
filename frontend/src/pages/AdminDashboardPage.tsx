@@ -80,6 +80,7 @@ export function AdminDashboardPage() {
               <SelectItem value="EN_EVALUACION">En evaluación</SelectItem>
               <SelectItem value="EN_PROCESO">En proceso</SelectItem>
               <SelectItem value="ATENDIDO">Atendido</SelectItem>
+              <SelectItem value="CERRADO">Cerrado</SelectItem>
               <SelectItem value="NO_PROCEDE">No procede</SelectItem>
             </SelectContent>
           </Select>

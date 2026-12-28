@@ -2,7 +2,7 @@ import { api } from '@/lib/api/client';
 
 export interface ConsultaResultado {
   fileNumber: string | null;
-  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'NO_PROCEDE';
+  aidStatus: 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE';
   aidObservation: string | null;
   aidType: string | null;
   aidArea: string | null;

@@ -16,6 +16,7 @@ enum AidStatus {
   ATENDIDO
   EN_PROCESO
   EN_EVALUACION
+  CERRADO
   NO_PROCEDE
 }
 
