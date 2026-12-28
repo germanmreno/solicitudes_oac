@@ -10,6 +10,10 @@ import {
 } from './census';
 
 describe('estatus de ayuda', () => {
+  it('acepta el estatus REMITIDO', () => {
+    expect(aidStatusSchema.parse('REMITIDO')).toBe('REMITIDO');
+  });
+
   it('acepta el estatus CERRADO', () => {
     expect(aidStatusSchema.parse('CERRADO')).toBe('CERRADO');
   });

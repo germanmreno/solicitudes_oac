@@ -92,6 +92,8 @@ const PROCESS_STATUS_MAP: Record<string, AidStatus> = {
   ATENDIDA: 'ATENDIDO',
   CERRADO: 'CERRADO',
   CERRADA: 'CERRADO',
+  REMITIDO: 'REMITIDO',
+  REMITIDA: 'REMITIDO',
   ENPROCESO: 'EN_PROCESO',
   PROCESO: 'EN_PROCESO',
   ENEVALUACION: 'EN_EVALUACION',
@@ -107,7 +109,7 @@ const PAYMENT_MAP: Record<string, PaymentStatus> = {
 
 const NO_PROCEDE_YES = new Set(['S', 'SI', 'X', '1', 'TRUE']);
 
-type AidStatus = 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'CERRADO' | 'NO_PROCEDE';
+type AidStatus = 'ATENDIDO' | 'EN_PROCESO' | 'EN_EVALUACION' | 'REMITIDO' | 'CERRADO' | 'NO_PROCEDE';
 type PaymentStatus = 'PENDIENTE' | 'PAGADO' | 'ANULADO';
 
 export function parseSex(value: string | undefined): Sex | undefined {

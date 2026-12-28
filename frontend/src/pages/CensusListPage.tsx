@@ -29,6 +29,7 @@ const STATUS_OPTIONS = [
   { value: 'EN_EVALUACION', label: 'En evaluación' },
   { value: 'EN_PROCESO', label: 'En proceso' },
   { value: 'ATENDIDO', label: 'Atendido' },
+  { value: 'REMITIDO', label: 'Remitido' },
   { value: 'CERRADO', label: 'Cerrado' },
   { value: 'NO_PROCEDE', label: 'No procede' },
 ];
