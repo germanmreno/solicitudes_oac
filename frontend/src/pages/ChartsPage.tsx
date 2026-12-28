@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { EChart, type ECOption } from '@/components/charts/EChart';
 import { getSummary, type StatsSummary } from '@/features/stats/stats.api';
+import { TopCountsCard } from '@/features/stats/TopCountsCard';
 import { formatCurrency } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 
@@ -29,21 +30,17 @@ function makePieOption(data: { name: string; count: number }[], title: string): 
   };
 }
 
-function makeBarOption(data: { name: string; count: number }[], title: string, horizontal?: boolean): ECOption {
+function makeBarOption(data: { name: string; count: number }[], title: string): ECOption {
   return {
     title: { text: title, left: 'center', textStyle: { fontSize: 14 } },
     tooltip: { trigger: 'axis' },
     grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
-    xAxis: horizontal
-      ? { type: 'value' }
-      : { type: 'category', data: data.map((d) => d.name), axisLabel: { rotate: 45 } },
-    yAxis: horizontal
-      ? { type: 'category', data: data.map((d) => d.name).reverse() }
-      : { type: 'value' },
+    xAxis: { type: 'value' },
+    yAxis: { type: 'category', data: data.map((d) => d.name).reverse() },
     series: [
       {
         type: 'bar',
-        data: horizontal ? data.map((d) => d.count).reverse() : data.map((d) => d.count),
+        data: data.map((d) => d.count).reverse(),
         itemStyle: { color: CVM_PALETTE[0] },
       },
     ],
@@ -251,26 +248,28 @@ export function ChartsPage() {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardContent className="pt-4">
-                {stats.bySite.length > 0
-                  ? <EChart option={makeBarOption(stats.bySite, 'Sedes más frecuentes')} height={280} />
-                  : <p className="text-center text-muted-foreground py-8">Sin datos</p>}
-              </CardContent>
-            </Card>
+            <TopCountsCard
+              title="Sedes más frecuentes"
+              data={stats.bySite}
+              otherLabel="Otras sedes"
+              singular="sede"
+              plural="sedes"
+              tone="primary"
+            />
 
-            <Card>
-              <CardContent className="pt-4">
-                {stats.byExternalOrigin.length > 0
-                  ? <EChart option={makePieOption(stats.byExternalOrigin, 'Procedencias externas')} height={280} />
-                  : <p className="text-center text-muted-foreground py-8">Sin datos</p>}
-              </CardContent>
-            </Card>
+            <TopCountsCard
+              title="Procedencias externas"
+              data={stats.byExternalOrigin}
+              otherLabel="Otras procedencias externas"
+              singular="procedencia externa"
+              plural="procedencias externas"
+              tone="secondary"
+            />
 
             <Card>
               <CardContent className="pt-4">
                 {stats.topAidAreas.length > 0
-                  ? <EChart option={makeBarOption(stats.topAidAreas, 'Áreas más atendidas', true)} height={300} />
+                  ? <EChart option={makeBarOption(stats.topAidAreas, 'Áreas más atendidas')} height={300} />
                   : <p className="text-center text-muted-foreground py-8">Sin datos</p>}
               </CardContent>
             </Card>
